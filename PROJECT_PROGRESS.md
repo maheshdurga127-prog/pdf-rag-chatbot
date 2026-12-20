@@ -53,3 +53,30 @@ Environment and GitHub setup completed.
 - Never expose API keys.
 - Never upload private PDFs.
 - Keep .venv out of Git.
+
+
+## Phase 2: Dependency Setup - Completed
+
+- Upgraded pip inside the virtual environment.
+- Installed required project dependencies.
+- Removed deprecated langchain-community package.
+- Selected native FAISS for vector similarity search.
+- Verified dependency compatibility using pip check.
+- Successfully tested all required library imports.
+- Created requirements.txt and requirements-lock.txt.
+
+## Phase 3: Groq API Configuration - Completed
+
+- Created a Groq API key.
+- Configured environment variables using python-dotenv.
+- Verified that .env is ignored by Git.
+- Integrated Groq with LangChain using ChatGroq.
+- Successfully tested the openai/gpt-oss-20b model.
+- Received an AI-generated response through the API.
+- Created .env.example for configuration documentation.
+
+## Next Phase
+
+- PDF text extraction using PyPDF.
+- Preserve page numbers for source citations.
+- Handle empty and invalid PDF documents.
