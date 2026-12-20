@@ -183,3 +183,80 @@ Environment and GitHub setup completed.
 - Generate document-grounded answers.
 - Handle questions with insufficient document information.
 - Include source references in generated answers.
+
+
+## Phase 8: RAG Pipeline and Answer Generation
+
+Status: Completed - initial implementation
+
+### Implemented Features
+
+- Structured context preparation from retrieved chunks.
+- Groq LLM integration for document-grounded answers.
+- Prompt engineering using system and human messages.
+- Source-based answer generation.
+- Instructions to avoid unsupported answers.
+- Basic prompt injection mitigation instructions.
+- Reusable PDF processing and question-answering functions.
+- In-memory document store containing chunks and FAISS index.
+- Multiple-question command-line chatbot.
+- Reuse of embedding model and document index.
+- Empty question validation and exit commands.
+- Configurable top-k retrieval.
+
+### Retrieval Optimization
+
+During testing, the chatbot failed to answer a question
+about Arjun's age because the relevant chunk was ranked
+fifth and the initial top-k value was three.
+
+The similarity rankings were investigated using the
+existing local semantic similarity testing script.
+
+The top-k value was increased from 3 to 5.
+
+Results for the age question:
+
+- Before optimization: Insufficient document context.
+- After optimization: Arjun is 28 years old.
+- Correct citation: Source 5, Chunk 2, Page 2.
+- Context length before: 1468 characters.
+- Context length after: 2466 characters.
+- Recall@3: 0%.
+- Recall@5: 100%.
+
+The default top-k value is now 5 and remains configurable.
+
+### Testing Results
+
+- Context preparation verified.
+- Document-grounded answer generation verified.
+- Unsupported question handling verified.
+- Multiple-question functionality verified.
+- Empty input handling verified.
+- Document index reuse verified.
+- Exit functionality verified.
+- Age-question retrieval failure resolved.
+
+### Current Limitations
+
+- Increasing top-k increases context consumption.
+- Retrieval accuracy requires broader evaluation.
+- All previous questions have not been retested with k=5.
+- Embedding model may struggle with mixed-language text.
+- Conversation history is not implemented.
+- Citation formatting and validation require improvement.
+- API error handling and token tracking are pending.
+- Response caching is not implemented.
+- Document store is maintained in memory.
+
+### Next Phase
+
+Phase 9: Streamlit User Interface
+
+- PDF upload functionality.
+- Document processing interface.
+- Chat-based question input.
+- AI answer display.
+- Source reference display.
+- Streamlit session state management.
