@@ -80,3 +80,30 @@ Environment and GitHub setup completed.
 - PDF text extraction using PyPDF.
 - Preserve page numbers for source citations.
 - Handle empty and invalid PDF documents.
+
+
+## Phase 4: PDF Text Extraction - Completed
+
+- Created a modular project structure using src and data folders.
+- Created a Python package using __init__.py.
+- Implemented PDF text extraction using PyPDF.
+- Preserved page numbers and source filenames as metadata.
+- Implemented file existence and extension validation.
+- Added handling for encrypted PDFs and PDF reading errors.
+- Added validation for PDFs without extractable text.
+- Successfully tested valid PDF extraction.
+- Successfully tested missing file validation.
+- Verified that sample PDF documents are ignored by Git.
+
+### Current Limitations
+
+- Scanned PDFs requiring OCR are not supported.
+- Encrypted PDFs are not supported.
+- Additional edge-case testing is pending.
+
+## Next Phase
+
+- Implement text chunking.
+- Understand chunk size and chunk overlap.
+- Preserve metadata across chunks.
+- Prepare text chunks for embedding generation.
