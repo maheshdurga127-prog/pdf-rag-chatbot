@@ -148,10 +148,38 @@ Environment and GitHub setup completed.
 - Retrieval accuracy requires further testing.
 - The embedding model is primarily English-oriented.
 
+
+## Phase 7: FAISS Vector Indexing and Retrieval - Completed
+
+- Implemented native FAISS vector indexing.
+- Created a reusable vector_store.py module.
+- Used IndexFlatIP for inner product similarity search.
+- Converted embedding vectors into NumPy float32 arrays.
+- Successfully indexed 7 document embeddings.
+- Verified index dimension of 384.
+- Implemented top-k similarity search.
+- Added input validation for index and query dimensions.
+- Preserved original text and source metadata.
+- Successfully retrieved the top 3 relevant chunks.
+- Verified FAISS results against NumPy similarity search.
+- Retrieved Chunk 5 with a similarity score of 0.6444.
+- Confirmed matching rankings and similarity scores.
+
+### Current Limitations
+
+- FAISS index is stored in memory.
+- IndexFlatIP performs exhaustive similarity search.
+- Top-k is initially configured as 3.
+- Retrieval accuracy requires broader evaluation.
+- No relevance threshold is implemented yet.
+- LLM answer generation is not yet connected.
+
 ## Next Phase
 
-- Understand FAISS and vector indexing.
-- Implement a FAISS vector index.
-- Store document embedding vectors.
-- Retrieve top-k relevant chunks.
-- Preserve source metadata during retrieval.
+- Understand Retrieval-Augmented Generation.
+- Prepare context from retrieved document chunks.
+- Implement prompt engineering.
+- Integrate retrieval with the Groq LLM.
+- Generate document-grounded answers.
+- Handle questions with insufficient document information.
+- Include source references in generated answers.
