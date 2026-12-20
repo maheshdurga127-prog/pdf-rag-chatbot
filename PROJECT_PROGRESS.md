@@ -260,3 +260,103 @@ Phase 9: Streamlit User Interface
 - AI answer display.
 - Source reference display.
 - Streamlit session state management.
+
+
+---
+
+## Phase 9: Streamlit Web Application
+
+**Status:** Completed - Initial implementation
+
+### Objective
+
+Develop a user-friendly web interface for the existing
+RAG-based PDF question-answering pipeline using Streamlit.
+
+### Implemented Features
+
+- Streamlit-based interactive web application.
+- PDF upload through the sidebar.
+- In-memory PDF processing using file-like objects.
+- Backward compatibility with local PDF file paths.
+- SHA-256-based document identification.
+- Automatic document state reset when the uploaded PDF changes.
+- Session State management for document storage and chat history.
+- Embedding model caching using st.cache_resource.
+- Lazy initialization of the Groq LLM client.
+- Integration with the existing RAG backend.
+- Document statistics including pages with text, chunks,
+  and indexed vectors.
+- Interactive chat interface using st.chat_input
+  and st.chat_message.
+- Chat history preservation across Streamlit reruns.
+- Retrieved source display using expandable sections.
+- Source filenames, page numbers, chunk IDs,
+  similarity scores, and original text passages.
+- Clear Chat functionality without reprocessing the PDF.
+- Improved PDF processing error handling.
+- Error message preservation in chat history.
+- Visible data privacy notice.
+
+### Performance Optimizations
+
+- Reuse the embedding model across Streamlit reruns.
+- Process and index each uploaded document only when required.
+- Reuse the existing FAISS index for multiple questions.
+- Initialize the Groq client only when needed.
+- Avoid repeated inference requests when displaying chat history.
+- Display stored retrieval results without additional API calls.
+
+### Testing and Verification
+
+- Verified local and uploaded PDF extraction compatibility.
+- Verified Session State persistence across reruns.
+- Verified embedding model caching and reuse.
+- Successfully processed the sample PDF:
+  - Pages with text: 2
+  - Text chunks: 7
+  - Indexed vectors: 7
+- Verified factual and context-based question answering.
+- Verified refusal to answer unsupported questions.
+- Verified chat history preservation.
+- Verified retrieved source display.
+- Verified Clear Chat functionality.
+- Verified document replacement and removal behavior.
+- Verified data privacy notice visibility.
+- Completed all 13 final manual integration checks.
+
+### Issues Encountered and Resolved
+
+1. Chat interface indentation issue:
+   - Chat input was incorrectly placed inside the
+     previous-message loop.
+   - Corrected the indentation to create a single chat input
+     after displaying previous messages.
+
+2. Data privacy notice visibility:
+   - The original st.caption notice was not sufficiently visible.
+   - Replaced it with st.info for improved visibility.
+
+### Current Limitations
+
+- Chat history is displayed but is not yet used as
+  conversational context.
+- All retrieved sources are displayed, not only cited sources.
+- Automatic citation validation is not implemented.
+- Document indexes and chat history are stored in memory.
+- Scanned PDFs without extractable text are not supported.
+- Comprehensive API failure and invalid PDF testing is pending.
+- API token usage tracking is not implemented.
+- Retrieved document passages and user questions are
+  transmitted to the Groq API during answer generation.
+
+### Next Phase
+
+Phase 10: Advanced Source Citations and Conversational Memory
+
+- Normalize citation formats.
+- Extract and validate cited source references.
+- Distinguish cited sources from retrieved sources.
+- Implement context-aware follow-up questions.
+- Improve conversational retrieval.
+- Optimize API usage and error handling.
