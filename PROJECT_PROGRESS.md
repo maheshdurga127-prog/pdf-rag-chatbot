@@ -107,3 +107,51 @@ Environment and GitHub setup completed.
 - Understand chunk size and chunk overlap.
 - Preserve metadata across chunks.
 - Prepare text chunks for embedding generation.
+
+
+## Phase 5: Text Chunking - Completed
+
+- Implemented a reusable text chunking module.
+- Used RecursiveCharacterTextSplitter.
+- Configured chunk size of 500 characters.
+- Configured chunk overlap of 100 characters.
+- Preserved source filename and page metadata.
+- Assigned sequential chunk IDs.
+- Successfully generated 7 chunks from a 2-page PDF.
+- Verified chunk lengths and overlapping content.
+
+### Current Limitations
+
+- Chunking is performed independently for each page.
+- Chunk size and overlap require further retrieval evaluation.
+
+
+## Phase 6: Embedding Generation and Semantic Similarity - Completed
+
+- Integrated HuggingFaceEmbeddings using LangChain.
+- Configured sentence-transformers/all-MiniLM-L6-v2.
+- Enabled local CPU execution.
+- Enabled vector normalization.
+- Implemented a reusable embedding generation module.
+- Successfully generated 7 vectors from 7 text chunks.
+- Verified 384 dimensions for every vector.
+- Implemented cosine similarity using NumPy dot product.
+- Implemented ranking based on similarity scores.
+- Successfully retrieved the relevant chunk for a test question.
+- Highest similarity score: 0.6444.
+- Preserved the relationship between vectors and chunk metadata.
+
+### Current Limitations
+
+- Embeddings are currently stored in memory.
+- Similarity search compares every document vector.
+- Retrieval accuracy requires further testing.
+- The embedding model is primarily English-oriented.
+
+## Next Phase
+
+- Understand FAISS and vector indexing.
+- Implement a FAISS vector index.
+- Store document embedding vectors.
+- Retrieve top-k relevant chunks.
+- Preserve source metadata during retrieval.
